@@ -8,6 +8,8 @@ The following schematic describes the simulation.
 * bc = 1 (u=1; flow in the x direction)
 * bc = 2 (Slip boundary condition)
 
+This examples can be seen as a 3D version of Example 2: 2D Flow around a cylinder, and hence the discussion concerning the boundary conditions also applies here.
+
 The structured mesh is built using [gmsh](https://gmsh.info/#Download). Geometry parameters can be adapted in the "Variables" section of the `.geo` file, as shown below. 
 
 <pre><code> // Variables
