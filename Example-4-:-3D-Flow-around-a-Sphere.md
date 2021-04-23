@@ -2,7 +2,7 @@ In this example, a flow is passing around a fixed sphere. The velocity profile i
 
 The following schematic describes the simulation.
 
-<img src="./images/example_4_sphere/example_4_setup.png" width="800">
+<img src="./images/example_4_setup.png" width="800">
 
 * bc = 0 (No slip boundary condition)
 * bc = 1 (u=1; flow in the x direction)
@@ -68,10 +68,10 @@ end
 </pre></code>
 
 The results are visualised by taking a z-normal slice through the centre of the mesh. The velocity is illustrated in the following image:
-<img src="./images/example_4_sphere/velocity_0.1.png" width="800">
+<img src="./images/velocity_0.1.png" width="800">
 
 The pressure is also visualised:
-<img src="./images/example_4_sphere/pressure_0.1.png" width="800">
+<img src="./images/pressure_0.1.png" width="800">
 
 The drag on the sphere is available in the output file `force.00.dat` (the other force files `force.01.dat` and `force.02.dat` give the forces on boundary conditions 1 and 2 respectively). The last line of the file shows the force calculated in the last iteration. Since the flow in the x-direction, the x-direction force f_x gives the drag force.
 <pre><code>
@@ -119,8 +119,8 @@ end
 </pre></code>
 
 The velocity and pressure are once again visualised:
-<img src="./images/example_4_sphere/velocity_150.png" width="800">
-<img src="./images/example_4_sphere/pressure_150.png" width="800">
+<img src="./images/velocity_150.png" width="800">
+<img src="./images/pressure_150.png" width="800">
 
 The drag coefficient at Re=150 using this example simulation is 0.858. The coarseness of the grid can clearly be seen in the lack of clarity in the velocity profile near the sphere, and so refinement of the mesh must occur to gain a more accurate simulation.
 
@@ -144,7 +144,7 @@ end
 </pre></code>
 
 The resulting velocity profile is shown without and with the underlying mesh. Refinement around the sphere and wake can be observed.
-<img src="./images/example_4_sphere/adapt_without_mesh.png" width="800">
-<img src="./images/example_4_sphere/adapt_with_mesh.png" width="800">
+<img src="./images/adapt_without_mesh.png" width="800">
+<img src="./images/adapt_with_mesh.png" width="800">
 
 The resulting drag coefficient of 0.855 is more accurate than determined using the static mesh. To increase accuracy further, the `max number of elements` and `max refinement level` of the mesh adaption can be increased.
