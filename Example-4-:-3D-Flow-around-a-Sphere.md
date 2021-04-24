@@ -82,7 +82,9 @@ cells      f_x           f_y          f_z
 </pre></code>
 
 The drag coefficient of the sphere ![C_d](https://latex.codecogs.com/svg.latex?C_d) is calculated from the drag force using the equation: 
-[![C_d=\frac{2D}{\rho u^2 A}](https://latex.codecogs.com/svg.latex?C_d=\frac{2D}{\rho&space;u^2&space;A})](https://www.grc.nasa.gov/WWW/K-12/airplane/dragsphere.html), where ![D/rho](https://latex.codecogs.com/svg.latex?D/\rho) is the force obtained from `force.00.dat`, u is the inlet velocity and A is the cross-sectional area of the sphere. At Re=0.1, an analytical solution of ![C_d](https://latex.codecogs.com/svg.latex?C_d)  is known: ![C_d](https://latex.codecogs.com/svg.latex?C_d) = 240. The drag force calculated in this example by Lethe is 250.50.
+[![C_d=\frac{2D}{\rho u^2 A}](https://latex.codecogs.com/svg.latex?C_d=\frac{2D}{\rho&space;u^2&space;A})](https://www.grc.nasa.gov/WWW/K-12/airplane/dragsphere.html), where ![D/rho](https://latex.codecogs.com/svg.latex?D/\rho) is the force obtained from `force.00.dat`, u is the inlet velocity and A is the cross-sectional area of the sphere.
+
+At Re=0.1, an analytical solution of ![C_d](https://latex.codecogs.com/svg.latex?C_d)  is known: ![C_d](https://latex.codecogs.com/svg.latex?C_d) = 240. The drag coefficient calculated in this example by Lethe is 250.50. Using only 6000 cells means that there is a low spatial resolution; hence, the deviation from the analytical solution is primarily due to the coarseness of the mesh.
 
 ## Re = 150
 
@@ -146,6 +148,10 @@ subsection mesh adaptation
   set variable		      = velocity
 end
 </pre></code>
+
+The mesh is dynamically adapted based on an estimate of the error of the solution for the velocity (the Kelly error estimator). The refinement is based on the number of elements. This means that the number of cells refined/coarsened per iteration is based on the fraction of the number of cells, rather than the fraction of the error (where all cells which have the fraction of the error are refined/coarsened).
+
+The `min refinement level` refers to the base mesh which has been used in the previous static simulations. The mesh can only become finer than this, not coarser. The `max refinement level` is set at 3, giving a maximum possible number of cells at 3 million. However, the `max number of elements` limits the number of cells to 50,000 to keep the simulation within feasible computational expense.
 
 The resulting velocity profile is shown without and with the underlying mesh. Refinement around the sphere and wake can be observed:
 
